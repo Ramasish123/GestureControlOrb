@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesture Orb - Hand Tracking Particles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #000;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    #canvas-container {
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    #ui-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      box-sizing: border-box;
+      padding: 40px;
+      color: #00eeff;
+      text-shadow: 0 0 10px #00eeff;
+    }
+
+    .corner-decor {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border: 2px solid #00eeff;
+      opacity: 0.6;
+    }
+
+    .top-left {
+      top: 30px;
+      left: 30px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .top-right {
+      top: 30px;
+      right: 30px;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .bottom-left {
+      bottom: 30px;
+      left: 30px;
+      border-right: none;
+      border-top: none;
+    }
+
+    .bottom-right {
+      bottom: 30px;
+      right: 30px;
+      border-left: none;
+      border-top: none;
+    }
+
+    .hud-text {
+      position: absolute;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .system-status {
+      top: 40px;
+      left: 140px;
+    }
+
+    .coordinates {
+      bottom: 40px;
+      right: 140px;
+      text-align: right;
+    }
+
+    .center-reticle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200px;
+      height: 200px;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(0, 238, 255, 0.3);
+      border-radius: 50%;
+    }
+
+    #loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #00eeff;
+      font-size: 24px;
+      pointer-events: none;
+      transition: opacity 0.5s;
+      z-index: 10;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px #00eeff;
+    }
+
+    #webcam-feed {
+      position: absolute;
+      bottom: 30px;
+      right: 30px;
+      width: 300px;
+      height: auto;
+      z-index: 100;
+      border: 1px solid #00eeff;
+      opacity: 0.7;
+      box-shadow: 0 0 10px rgba(0, 238, 255, 0.2);
+    }
+  </style>
+  <!-- Import Map for easy module loading without bundlers -->
+  <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.8/+esm"
+            }
+        }
+    </script>
+</head>
+
+<body>
+  <video id="webcam-feed" autoplay playsinline muted></video>
+  <div id="loading">INITIALIZING SYSTEM...</div>
+  <div id="ui-layer">
+    <div class="corner-decor top-left"></div>
+    <div class="corner-decor top-right"></div>
+    <div class="corner-decor bottom-left"></div>
+    <div class="corner-decor bottom-right"></div>
+
+    <div class="hud-text system-status">
+      SYSTEM: ONLINE<br>
+      TRACKING: ACTIVE<br>
+      VISUALS: MAX
+    </div>
+
+    <div class="hud-text coordinates">
+      X: <span id="val-x">000</span><br>
+      Y: <span id="val-y">000</span><br>
+      Z: <span id="val-z">000</span>
+    </div>
+
+    <div class="center-reticle"></div>
+  </div>
+  <div id="canvas-container"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
